@@ -1,0 +1,762 @@
+<title>Fall Retreat 2025 — Worship is Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{
+    --ink:#211D28;
+    --ink-soft:#4A4456;
+    --paper:#F1EDE3;
+    --paper-raised:#FBF9F4;
+    --line:rgba(33,29,40,0.14);
+    --accent:#9C6B23;
+    --accent-strong:#7C5219;
+    --accent-2:#4E5F73;
+    --accent-2-soft:#6B7B8E;
+    --cover-a:#211D28;
+    --cover-b:#3A3348;
+    --cover-gold:#D9A94F;
+    --shadow:0 1px 2px rgba(33,29,40,0.06), 0 8px 24px -12px rgba(33,29,40,0.18);
+    --font-display: Georgia, 'PT Serif', 'Noto Serif', 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PT Sans', 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#EDE7DA;
+      --ink-soft:#B9AFCB;
+      --paper:#17141C;
+      --paper-raised:#1F1B26;
+      --line:rgba(237,231,218,0.14);
+      --accent:#E0B564;
+      --accent-strong:#EDC57C;
+      --accent-2:#93A6BC;
+      --accent-2-soft:#7A8DA3;
+      --cover-a:#0F0D13;
+      --cover-b:#211D2C;
+      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#EDE7DA; --ink-soft:#B9AFCB; --paper:#17141C; --paper-raised:#1F1B26;
+    --line:rgba(237,231,218,0.14); --accent:#E0B564; --accent-strong:#EDC57C;
+    --accent-2:#93A6BC; --accent-2-soft:#7A8DA3; --cover-a:#0F0D13; --cover-b:#211D2C;
+    --shadow:0 1px 2px rgba(0,0,0,0.3), 0 12px 28px -14px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --ink:#211D28; --ink-soft:#4A4456; --paper:#F1EDE3; --paper-raised:#FBF9F4;
+    --line:rgba(33,29,40,0.14); --accent:#9C6B23; --accent-strong:#7C5219;
+    --accent-2:#4E5F73; --accent-2-soft:#6B7B8E; --cover-a:#211D28; --cover-b:#3A3348;
+    --shadow:0 1px 2px rgba(33,29,40,0.06), 0 8px 24px -12px rgba(33,29,40,0.18);
+    color-scheme: light;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:700; text-wrap:balance; margin:0; }
+  p{ margin:0; }
+  ::selection{ background:var(--accent); color:var(--cover-a); }
+
+  /* ---------- progress bar ---------- */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    z-index:60; transition:width .12s linear;
+  }
+
+  /* ---------- top bar + drawer ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:.6rem;
+    padding:.7rem 1rem; padding-top:calc(.7rem + 3px);
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc-toggle{
+    appearance:none; border:1px solid var(--line); background:var(--paper-raised);
+    color:var(--ink); border-radius:999px; padding:.45rem .9rem;
+    font-family:var(--font-body); font-size:.85rem; display:flex; align-items:center; gap:.4rem;
+    cursor:pointer;
+  }
+  .toc-toggle:focus-visible, a:focus-visible, textarea:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  .topbar-title{
+    font-family:var(--font-display); font-size:.95rem; color:var(--ink-soft);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .scrim{
+    position:fixed; inset:0; background:rgba(10,9,13,.45); z-index:55;
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+  }
+  .scrim.open{ opacity:1; pointer-events:auto; }
+  .toc-drawer{
+    position:fixed; top:0; left:0; height:100%; width:min(320px,85vw);
+    background:var(--paper-raised); z-index:56; box-shadow:var(--shadow);
+    transform:translateX(-105%); transition:transform .28s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column; padding:1.3rem 1.1rem;
+    overflow-y:auto;
+  }
+  .toc-drawer.open{ transform:translateX(0); }
+  .toc-drawer h2{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1rem; }
+  .toc-drawer a{
+    display:block; padding:.55rem .3rem; color:var(--ink); text-decoration:none;
+    border-bottom:1px solid var(--line); font-size:.95rem;
+  }
+  .toc-drawer a small{ display:block; color:var(--ink-soft); font-size:.78rem; margin-top:.1rem; }
+  .toc-close{
+    align-self:flex-end; background:none; border:none; color:var(--ink-soft);
+    font-size:1.4rem; cursor:pointer; line-height:1; padding:.2rem .4rem;
+  }
+
+  main{ max-width:640px; margin:0 auto; }
+
+  /* ---------- cover ---------- */
+  .cover{
+    min-height:100svh; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; text-align:center; padding:3rem 1.5rem;
+    color:#F3EEDF;
+    background:
+      radial-gradient(60% 45% at 50% 18%, rgba(217,169,79,.28), transparent 70%),
+      linear-gradient(160deg, var(--cover-a), var(--cover-b));
+    position:relative;
+    max-width:none;
+  }
+  .cover::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:3px 3px;
+  }
+  .cover-eyebrow{
+    font-size:.75rem; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--cover-gold); margin-bottom:1.1rem;
+  }
+  .cover h1{
+    font-size:clamp(2.5rem,10vw,3.8rem); line-height:1.05; color:#FBF7ED;
+  }
+  .cover .ru{ font-family:var(--font-body); font-weight:400; color:#C9BFDB; font-size:clamp(1rem,3.6vw,1.15rem); margin-top:.5rem; }
+  .cover-rule{ width:56px; height:2px; background:var(--cover-gold); margin:1.6rem 0; opacity:.85; }
+  .cover-theme{ font-family:var(--font-display); font-style:italic; font-size:clamp(1.3rem,5vw,1.7rem); color:#F3EEDF; }
+  .cover-theme .ru{ font-style:normal; }
+  .cover-hint{
+    position:absolute; bottom:1.6rem; left:0; right:0; text-align:center;
+    font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:#8B84A0;
+  }
+
+  /* ---------- page / section shell ---------- */
+  .page{
+    padding:3rem 1.25rem;
+    border-bottom:1px solid var(--line);
+    scroll-margin-top:4.2rem;
+  }
+  .page:last-of-type{ border-bottom:none; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); font-weight:600; margin-bottom:.7rem;
+  }
+  .eyebrow::before{ content:""; width:16px; height:1px; background:var(--accent); display:inline-block; }
+  .page h2{ font-size:clamp(1.45rem,5.6vw,1.9rem); color:var(--ink); }
+  .page h2 .ru{
+    display:block; font-family:var(--font-body); font-weight:400; font-style:normal;
+    color:var(--accent-2); font-size:.68em; margin-top:.35rem;
+  }
+  .refs{
+    margin-top:1rem; padding:.6rem .85rem; border-left:2px solid var(--accent);
+    background:var(--paper-raised); border-radius:0 6px 6px 0;
+    font-size:.82rem; color:var(--ink-soft);
+  }
+  .refs .ru{ display:block; color:var(--accent-2-soft); margin-top:.15rem; }
+
+  .points{ list-style:none; margin:1.6rem 0 0; padding:0; display:flex; flex-direction:column; gap:1.1rem; }
+  .points li{
+    padding:1rem 1.05rem; background:var(--paper-raised); border-radius:10px;
+    box-shadow:var(--shadow); font-size:.98rem;
+  }
+  .points li .num{ color:var(--accent); font-family:var(--font-display); font-weight:700; margin-right:.4rem; }
+  .points li .ru{ display:block; color:var(--accent-2); font-size:.88em; margin-top:.35rem; }
+
+  .subblock{ margin-top:1.8rem; }
+  .subblock h3{ font-size:1.05rem; color:var(--ink); }
+  .subblock h3 .ru{ display:block; font-family:var(--font-body); font-weight:400; color:var(--accent-2); font-size:.85em; margin-top:.2rem; }
+  .subblock p{ margin-top:.6rem; font-size:.95rem; }
+  .subblock p.ru{ color:var(--accent-2); font-size:.9rem; margin-top:.35rem; }
+
+  /* scripture block */
+  .scripture{
+    margin-top:1.5rem; padding:1.1rem 1.15rem; background:var(--paper-raised);
+    border-radius:10px; box-shadow:var(--shadow); font-size:.95rem;
+  }
+  .scripture .tag{ font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.5rem; display:block; }
+  .scripture p{ margin-top:.5rem; }
+  .scripture p.ru{ color:var(--accent-2); font-style:normal; margin-top:.7rem; padding-top:.7rem; border-top:1px dashed var(--line); }
+  .scripture sup.vn{ color:var(--accent); font-weight:700; font-size:.7em; margin-right:1px; }
+  .scripture h4{ font-family:var(--font-display); font-size:1rem; margin-top:1.1rem; color:var(--ink); }
+
+  /* notes textarea */
+  .notes-block{ margin-top:1.8rem; }
+  .notes-block .label{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.5rem; display:block; }
+  textarea{
+    width:100%; border:1px solid var(--line); border-radius:10px;
+    background:
+      repeating-linear-gradient(var(--paper-raised) 0 32px, var(--line) 32px 33px);
+    background-color:var(--paper-raised);
+    color:var(--ink); font-family:var(--font-body); font-size:.95rem; line-height:33px;
+    padding:0 .9rem; resize:none; min-height:99px; display:block;
+  }
+  textarea:focus{ background-color:var(--paper-raised); }
+  textarea.small{ min-height:66px; }
+  textarea::placeholder{ color:var(--ink-soft); opacity:.6; line-height:1.5; }
+
+  .qs{ margin-top:1.9rem; display:flex; flex-direction:column; gap:1.5rem; }
+  .qs .qhead{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; }
+  .q{ padding:1.1rem 1.05rem 1.2rem; background:var(--paper-raised); border-radius:10px; box-shadow:var(--shadow); }
+  .q .qnum{ font-family:var(--font-display); color:var(--accent); font-weight:700; }
+  .q p.en{ margin-top:.15rem; font-size:.98rem; }
+  .q p.ru{ margin-top:.45rem; font-size:.88rem; color:var(--accent-2); }
+  .q textarea{ margin-top:.85rem; }
+
+  .divider{ height:1px; background:var(--line); margin:2.2rem 0; }
+
+  .timeline{ display:flex; align-items:center; margin:1.6rem 0 .4rem; }
+  .timeline .bar{ flex:1; height:1px; background:var(--line); position:relative; }
+  .timeline .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); margin:0 -1px; flex:none; }
+
+  footer{
+    padding:2.4rem 1.25rem 3.5rem; text-align:center; color:var(--ink-soft); font-size:.8rem;
+  }
+  footer button{
+    appearance:none; border:1px solid var(--line); background:none; color:var(--ink-soft);
+    border-radius:999px; padding:.4rem .9rem; font-size:.78rem; cursor:pointer; margin-top:.9rem;
+  }
+
+  @media (min-width:640px){
+    .page{ padding:3.6rem 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+</style>
+
+<div id="progress"></div>
+<div class="scrim" id="scrim"></div>
+<nav class="toc-drawer" id="tocDrawer" aria-label="Table of contents">
+  <button class="toc-close" id="tocClose" aria-label="Close menu">&times;</button>
+  <h2>Contents / Содержание</h2>
+  <a href="#cover">Cover</a>
+  <a href="#worship-1">Worship I<small>Why We Must Praise</small></a>
+  <a href="#worship-2">Worship II<small>Why We Must Worship</small></a>
+  <a href="#worship-3">Worship III<small>Worship in Spirit and Truth</small></a>
+  <a href="#worship-4">Worship IV<small>Proper Worship</small></a>
+  <a href="#devotion-1">Morning Devotion I<small>Holiness as Worship</small></a>
+  <a href="#devotion-2">Morning Devotion II<small>Work as Worship</small></a>
+  <a href="#seminar-1">Seminar I<small>The Story of God</small></a>
+  <a href="#seminar-2">Seminar II<small>Words / Слово</small></a>
+  <a href="#seminar-3">Seminar III<small>Prayer / Молитва</small></a>
+  <a href="#qt-1">Morning QT — Day 1<small>Psalm 8</small></a>
+  <a href="#qt-2">Morning QT — Day 2<small>Psalm 23</small></a>
+</nav>
+
+<header class="topbar">
+  <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocDrawer">&#9776; <span>Contents</span></button>
+  <span class="topbar-title">Fall Retreat 2025 &middot; Worship is Life</span>
+</header>
+
+<main>
+
+  <section class="cover" id="cover">
+    <div class="cover-eyebrow">Fall Retreat &middot; Осенняя Реколлекция</div>
+    <h1>2025</h1>
+    <div class="cover-rule"></div>
+    <div class="cover-theme">&ldquo;Worship is Life&rdquo;<span class="ru">«Поклонение — это жизнь»</span></div>
+    <div class="cover-hint">Scroll to begin &middot; Пролистайте, чтобы начать</div>
+  </section>
+
+  <!-- WORSHIP I -->
+  <section class="page" id="worship-1">
+    <span class="eyebrow">Worship I</span>
+    <h2>Why We Must Praise<span class="ru">Почему мы должны прославлять</span></h2>
+    <div class="refs">Psalm 145:3; Acts 16:25&ndash;34; Psalm 96:3
+      <span class="ru">Псалом 145:3; Деяния 16:25&ndash;34; Псалом 96:3</span>
+    </div>
+    <ol class="points">
+      <li><span class="num">1.</span>We Must Praise Because God is Worthy<span class="ru">Мы должны прославлять, потому что Бог достоин</span></li>
+      <li><span class="num">2.</span>We Must Praise Because It Changes Our Hearts<span class="ru">Мы должны прославлять, потому что это меняет наши сердца</span></li>
+      <li><span class="num">3.</span>We Must Praise Because It Declares the Gospel<span class="ru">Мы должны прославлять, потому что это провозглашает Евангелие</span></li>
+    </ol>
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="w1-notes" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+    <div class="qs">
+      <div class="qhead">Small Group Discussion Questions &middot; Вопросы для обсуждения в малой группе</div>
+
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en">Have there been moments in your life when you found it hard to praise God? What helped you, or what could help you, to still choose praise in those moments?</p>
+        <p class="ru">Были ли в вашей жизни моменты, когда вам было трудно прославлять Бога? Что помогло вам или что могло бы помочь вам всё же выбрать прославление в такие моменты?</p>
+        <textarea data-key="w1-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en">What does this teach us about the connection between praise and breakthrough? Can you share a time when praising God changed your heart or gave you unexpected peace?</p>
+        <p class="ru">Чему это учит нас о связи между прославлением и прорывом? Можете ли вы поделиться случаем, когда прославление Бога изменило ваше сердце или принесло вам неожиданный мир?</p>
+        <textarea data-key="w1-q2" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en">In what ways can your praise or worship become a testimony in your school, workplace, or home? What holds you back from expressing your faith more openly?</p>
+        <p class="ru">Каким образом ваше прославление или поклонение может стать свидетельством в вашей школе, на работе или дома? Что мешает вам более открыто выражать свою веру?</p>
+        <textarea data-key="w1-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en">What is one way you can incorporate intentional praise into your daily or weekly routine—especially during difficult times? (Ex: journaling a praise list, singing a worship song in the morning, memorizing a praise verse, etc.)</p>
+        <p class="ru">Какой один способ вы можете внедрить в свой ежедневный или еженедельный распорядок для намеренного прославления — особенно в трудные времена? (Например: вести список хвалебных записей, петь песню поклонения утром, заучивать наизусть стих из Писания о прославлении и т. д.)</p>
+        <textarea data-key="w1-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORSHIP II -->
+  <section class="page" id="worship-2">
+    <span class="eyebrow">Worship II</span>
+    <h2>Why We Must Worship<span class="ru">Почему мы должны поклоняться</span></h2>
+    <div class="refs">Revelation 4:11 &ndash; 5:14
+      <span class="ru">Откровение 4:11 &ndash; 5:14</span>
+    </div>
+    <ol class="points">
+      <li><span class="num">1.</span>God is our creator (4:11)<span class="ru">Бог — наш Создатель</span></li>
+      <li><span class="num">2.</span>God is our redeemer (5:1&ndash;5:10)<span class="ru">Бог — наш Искупитель</span></li>
+      <li><span class="num">3.</span>Worship is our eternal goal (5:11&ndash;5:14)<span class="ru">Поклонение — наша вечная цель</span></li>
+    </ol>
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="w2-notes" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+    <div class="qs">
+      <div class="qhead">Small Group Discussion Questions &middot; Вопросы для обсуждения в малой группе</div>
+
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en">Do you know Jesus as your Lion and your Lamb — your Lord and your Saviour?</p>
+        <p class="ru">Знаете ли вы Иисуса как своего Льва и Агнца — своего Господа и Спасителя?</p>
+        <textarea data-key="w2-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en">What does it mean to you that we were created to worship God? How does this truth change how you view your daily life or your purpose?</p>
+        <p class="ru">Что для вас значит то, что мы были созданы для поклонения Богу? Как эта истина меняет ваше восприятие повседневной жизни или вашего предназначения?</p>
+        <textarea data-key="w2-q2" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en">What was your image of heaven like? How does knowing that worship is our final destination change how we live?</p>
+        <p class="ru">Каким было ваше представление о небесах? Как знание того, что поклонение — наша конечная цель, меняет то, как мы живём?</p>
+        <textarea data-key="w2-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en">What are some distractions that keep us from living lives of worship? What could you do each day to truly enjoy God in your daily lives?</p>
+        <p class="ru">Какие отвлекающие факторы мешают нам жить жизнью поклонения? Что вы могли бы делать каждый день, чтобы по-настоящему радоваться Богу в вашей повседневной жизни?</p>
+        <textarea data-key="w2-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORSHIP III -->
+  <section class="page" id="worship-3">
+    <span class="eyebrow">Worship III</span>
+    <h2>Worship in Spirit and Truth<span class="ru">Поклонение в Духе и Истине</span></h2>
+    <div class="refs">John 4:21&ndash;24
+      <span class="ru">Иоан. 4:21&ndash;24</span>
+    </div>
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="w3-notes" style="min-height:220px" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+  </section>
+
+  <!-- WORSHIP IV -->
+  <section class="page" id="worship-4">
+    <span class="eyebrow">Worship IV</span>
+    <h2>Proper Worship<span class="ru">Разумное Поклонение</span></h2>
+    <div class="refs">Romans 12:1
+      <span class="ru">Римлянам 12:1</span>
+    </div>
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="w4-notes" style="min-height:220px" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+  </section>
+
+  <!-- MORNING DEVOTION I -->
+  <section class="page" id="devotion-1">
+    <span class="eyebrow">Morning Devotion I</span>
+    <h2>Holiness as Worship<span class="ru">Святость как Поклонение</span></h2>
+
+    <div class="scripture">
+      <span class="tag">1 Peter 1:15&ndash;16</span>
+      <p><sup class="vn">15</sup>But just as he who called you is holy, so be holy in all you do; <sup class="vn">16</sup>for it is written: &ldquo;Be holy, because I am holy.&rdquo;</p>
+      <p class="ru"><span class="tag">1&ndash;е Петра 1:15&ndash;16</span><sup class="vn">15</sup>но, по примеру призвавшего вас Святаго, и сами будьте святы во всех поступках. <sup class="vn">16</sup>Ибо написано: будьте святы, потому что Я свят.</p>
+    </div>
+
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="d1-notes" style="min-height:180px" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+    <div class="qs">
+      <div class="qhead">Small Group Discussion Questions &middot; Вопросы для обсуждения в малой группе</div>
+
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en"><strong>Understanding holiness.</strong> What does holiness mean to you? When you think of God as holy, what comes to your mind?</p>
+        <p class="ru"><strong>Понимание святости.</strong> Что святость значит для вас? Когда вы думаете о Боге как о святом, что приходит вам на ум?</p>
+        <textarea data-key="d1-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en"><strong>Called to Be Holy.</strong> We are called to be holy because the One who calls us is holy.</p>
+        <p class="ru"><strong>Призваны быть святыми.</strong> Мы призваны быть святыми, потому что Тот, кто нас призывает, свят.</p>
+
+        <div class="subblock">
+          <h3>Positional Holiness<span class="ru">Позиционная святость</span></h3>
+          <p class="en">Believers are already made holy (sanctified) in Christ (see 1 Corinthians 1:2, 1 Corinthians 6:11, 1 Peter 2:9). Holiness is a gift we receive in Christ, not something we earn. Do you see yourself as someone who is &ldquo;holy&rdquo;? Why or why not? What difference does it make to know and believe that holiness is your calling and identity?</p>
+          <p class="ru">Верующие уже освящены (освящены) в Христе (см. 1 Коринфянам 1:2, 1 Коринфянам 6:11, 1 Петра 2:9). Святость — это дар, который мы получаем во Христе, а не то, что мы заслуживаем. Видите ли вы себя как человека, который «свят»? Почему или почему нет? Какое значение имеет знание и вера в то, что святость — это ваше призвание и ваша идентичность?</p>
+          <textarea data-key="d1-q2a" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+        </div>
+
+        <div class="subblock">
+          <h3>Practical Holiness<span class="ru">Практическая святость</span></h3>
+          <p class="en">Although we are declared holy through our faith in Christ, holiness involves transformation—a lifelong process of becoming more like Jesus daily. How have you been pursuing holiness? Read Romans 12:1&ndash;2. How should we pursue holiness?</p>
+          <p class="ru">Хотя мы объявлены святыми благодаря нашей вере во Христе, святость включает в себя преобразование — это жизненный процесс становления все более похожим на Иисуса каждый день. Как вы стремитесь к святости? Прочитайте Римлянам 12:1&ndash;2. Как мы должны стремиться к святости?</p>
+          <textarea data-key="d1-q2b" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en"><strong>Struggles with Holiness.</strong> What are the obstacles that hinder you from pursuing a holy life? How do you typically respond when you fall short of holiness, and what can you do to overcome your obstacles?</p>
+        <p class="ru"><strong>Борьба со святостью.</strong> Какие препятствия мешают вам стремиться к святой жизни? Как вы обычно реагируете, когда не достигаете святости, и что вы можете сделать, чтобы преодолеть свои препятствия?</p>
+        <textarea data-key="d1-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en"><strong>Goal of Holiness.</strong> Read 1 Thessalonians 5:23&ndash;24 and Revelation 21:1&ndash;4. What is God&rsquo;s ultimate purpose in making us holy? And how does this hope encourage you today?</p>
+        <p class="ru"><strong>Цель святости.</strong> Прочитайте 1 Фессалоникийцам 5:23&ndash;24 и Откровение 21:1&ndash;4. Какова конечная цель Бога в том, чтобы сделать нас святыми? И как эта надежда воодушевляет вас сегодня?</p>
+        <textarea data-key="d1-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORNING DEVOTION II -->
+  <section class="page" id="devotion-2">
+    <span class="eyebrow">Morning Devotion II</span>
+    <h2>Work as Worship<span class="ru">Труд как Поклонение</span></h2>
+
+    <div class="scripture">
+      <span class="tag">Colossians 3:23&ndash;24</span>
+      <p><sup class="vn">23</sup>Whatever you do, work at it with all your heart, as working for the Lord, not for human masters, <sup class="vn">24</sup>since you know that you will receive an inheritance from the Lord as a reward. It is the Lord Christ you are serving.</p>
+      <p class="ru"><span class="tag">Колоссянам 3:23&ndash;24</span><sup class="vn">23</sup>Что бы вы ни делали, делайте это от всего сердца, как для Господа, а не для людей, <sup class="vn">24</sup>зная, что в награду вам будет наследство от Господа, потому что вы служите Христу.</p>
+    </div>
+
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="d2-notes" style="min-height:180px" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+    <div class="qs">
+      <div class="qhead">Small Group Discussion Questions &middot; Вопросы для обсуждения в малой группе</div>
+
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en">What kind of work do you do, or hope to do? This does not have to be paid labor, but it could be work at home, school, or other duties you may have.</p>
+        <p class="ru">Какую работу вы выполняете или надеетесь выполнять? Это не обязательно должна быть оплачиваемая работа — это может быть работа дома, в школе или другие обязанности, которые у вас есть.</p>
+        <textarea data-key="d2-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en">What are your current feelings towards your work?</p>
+        <p class="ru">Какие у вас сейчас чувства по отношению к вашей работе?</p>
+        <textarea data-key="d2-q2" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en">What does it mean to work for the Lord, and not for human masters? Do you believe that your work is from God? How can you in your current day-to-day work for the Lord?</p>
+        <p class="ru">Что значит работать для Господа, а не для человеческих начальников? Верите ли вы, что ваша работа дана вам Богом? Как вы можете служить Господу в вашей повседневной работе?</p>
+        <textarea data-key="d2-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en">Do you believe that the Lord will reward you for your work? How can you remind yourself of your rewards in heaven?</p>
+        <p class="ru">Верите ли вы, что Господь воздаст вам за вашу работу? Как вы можете напоминать себе о наградах, которые ждут вас на небесах?</p>
+        <textarea data-key="d2-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMINAR I -->
+  <section class="page" id="seminar-1">
+    <span class="eyebrow">Seminar I</span>
+    <h2>Gospel Seminar: The Story of God<span class="ru">Семинар Евангелия: История Бога</span></h2>
+
+    <div class="subblock" style="margin-top:2rem;">
+      <h3>Creation<span class="ru">Творение</span></h3>
+      <p class="en">God created the world good — creation was in harmony with its Creator. <em>(Genesis 1:31)</em></p>
+      <p class="ru">Бог создал мир добрым — творение было в гармонии со своим Творцом. <em>(Бытие 1:31)</em></p>
+      <p class="en" style="margin-top:.9rem;">God created humans in His own image — humans were made to reflect who God is and to live in a relationship with Him. <em>(Genesis 1:27)</em></p>
+      <p class="ru">Бог создал человека по Своему образу — человек был создан, чтобы отражать сущность Бога и жить в отношениях с Ним. <em>(Бытие 1:27)</em></p>
+    </div>
+
+    <div class="subblock">
+      <h3>Fall<span class="ru">Падение</span></h3>
+      <p class="en" style="color:var(--ink-soft); font-size:.85em;">Genesis 3:6 &middot; Бытие 3:6</p>
+      <p class="en" style="margin-top:.6rem;">Sin entered the world — humans chose their own way instead of trusting God.</p>
+      <p class="ru">Грех вошёл в мир — человек выбрал свой собственный путь вместо того, чтобы довериться Богу.</p>
+      <p class="en" style="margin-top:.9rem;">Sin leaves us spiritually dead — we are unable to fix ourselves.</p>
+      <p class="ru">Грех оставляет нас духовно мёртвыми — мы не в силах исправить себя.</p>
+    </div>
+
+    <div class="subblock">
+      <h3>Redemption<span class="ru">Искупление</span></h3>
+      <p class="en"><strong>God&rsquo;s Promise to Rescue</strong> — Right after the Fall, God promised a descendant of Eve would defeat Satan <em>(Genesis 3:15)</em>. This was the first glimpse of His redemption plan through Jesus.</p>
+      <p class="ru"><strong>Обетование Божьего Спасения</strong> — Сразу после грехопадения Бог пообещал в Бытие 3:15, что потомок Евы победит сатану. Это было первое указание на Его план искупления через Иисуса.</p>
+      <p class="en" style="margin-top:.9rem;"><strong>Jesus&rsquo; Sacrifice Restores Us</strong> — Jesus, fully God and fully man, lived a perfect life and died on the cross for our sins. Through His death and resurrection, we receive forgiveness and are restored to a right relationship with God.</p>
+      <p class="ru"><strong>Жертва Иисуса восстанавливает нас</strong> — Иисус, будучи полностью Богом и полностью Человеком, прожил совершенную жизнь и умер на кресте за наши грехи. Через Его смерть и воскресение мы получаем прощение и восстанавливаемся в правильных отношениях с Богом.</p>
+    </div>
+
+    <div class="subblock">
+      <h3>New Creation<span class="ru">Новая тварь</span></h3>
+      <p class="en"><strong>We Are Made New in Christ</strong> — When we believe in Jesus, we become a new creation <em>(2 Corinthians 5:17)</em>. God gives us a new heart, identity, and purpose to live for Him.</p>
+      <p class="ru"><strong>Мы обновлены во Христе</strong> — Когда мы верим в Иисуса, мы становимся новым творением (2 Коринфянам 5:17). Бог дает нам новое сердце, новую личность и новую цель жить для Него.</p>
+      <p class="en" style="margin-top:.9rem;"><strong>God Will Restore All Things</strong> — One day, Jesus will return to renew the entire world <em>(Revelation 21:1&ndash;4)</em>, removing all pain, death, and brokenness so we can live with Him forever.</p>
+      <p class="ru"><strong>Бог восстановит всё</strong> — Однажды Иисус вернется, чтобы обновить весь мир (Откровение 21:1&ndash;4), убрав всю боль, смерть и разбитость, чтобы мы жили с Ним вечно.</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="qs">
+      <div class="qhead">Life Mapping Activity &middot; Упражнение по составлению карты жизни</div>
+      <div class="q">
+        <p class="en">Mark the highs and lows of your own story along the arc of Creation &rarr; Fall &rarr; Redemption &rarr; New Creation. Where has God met you in each season?</p>
+        <p class="ru">Отметьте взлёты и падения своей истории вдоль пути Творение &rarr; Падение &rarr; Искупление &rarr; Новая тварь. Где Бог встречал вас в каждом из этих периодов?</p>
+        <div class="timeline">
+          <span class="dot"></span><span class="bar"></span><span class="dot"></span><span class="bar"></span><span class="dot"></span><span class="bar"></span><span class="dot"></span>
+        </div>
+        <textarea data-key="s1-lifemap" style="min-height:150px" placeholder="Map your story here… / Опишите здесь свою историю…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMINAR II -->
+  <section class="page" id="seminar-2">
+    <span class="eyebrow">Seminar II</span>
+    <h2>Words<span class="ru">Слово</span></h2>
+
+    <div class="subblock" style="margin-top:2rem;">
+      <h3>What is the Bible?<span class="ru">Что такое Библия?</span></h3>
+      <textarea data-key="s2-q1" placeholder="Notes… / Заметки…"></textarea>
+    </div>
+
+    <div class="subblock">
+      <h3>How to Reflect on the Bible?<span class="ru">Как размышлять над Библией?</span></h3>
+      <textarea data-key="s2-q2" placeholder="Notes… / Заметки…"></textarea>
+    </div>
+
+    <div class="divider"></div>
+    <div class="scripture">
+      <span class="tag">Let&rsquo;s Practice Together &middot; Давайте практиковаться вместе</span>
+      <h4>Иисус говорит с самарянкой у колодца</h4>
+      <p class="ru" style="margin-top:.6rem; padding-top:0; border-top:none;">
+        <sup class="vn">4:1</sup>Фарисеи услышали о том, что Иисус приобретал и крестил больше учеников, чем Иоанн, <sup class="vn">2</sup>хотя на самом деле крестил не Иисус, а Его ученики. <sup class="vn">3</sup>Когда Иисус узнал, что о Нем говорят, Он покинул Иудею и направился обратно в Галилею. <sup class="vn">4</sup>Путь Его лежал через Самарию, <sup class="vn">5</sup>и Он пришел в самарийский город Сихарь, расположенный недалеко от участка земли, который Иаков некогда дал своему сыну Иосифу. <sup class="vn">6</sup>Там был колодец Иакова, и Иисус, уставший после дороги, сел у колодца отдохнуть. Это было около шестого часа. <sup class="vn">7</sup>К колодцу пришла за водой одна самарийская женщина. — Дай Мне, пожалуйста, напиться воды, — попросил ее Иисус. <sup class="vn">8</sup>Ученики Его в это время пошли в город купить еды. <sup class="vn">9</sup>Самарянка удивилась: — Ты иудей, а я самарянка, как это Ты можешь просить у меня напиться? (Дело в том, что иудеи не пользуются общей посудой с самарянами.) <sup class="vn">10</sup>Иисус ответил ей: — Если бы ты знала о даре Божьем и о том, Кто просит у тебя напиться, ты бы сама попросила Его, и Он дал бы тебе живой воды. <sup class="vn">11</sup>Женщина сказала: — Господин, Тебе и зачерпнуть-то нечем, а колодец глубок. Откуда же у Тебя живая вода? <sup class="vn">12</sup>Неужели Ты больше нашего предка Иакова, который оставил нам этот колодец и сам пил из него, и его сыновья пили, и стада его пили? <sup class="vn">13</sup>Иисус ответил: — Кто пьет эту воду, тот опять захочет пить. <sup class="vn">14</sup>Тот же, кто пьет воду, которую Я дам ему, никогда больше не будет мучим жаждой. Вода, которую Я ему дам, станет в нем источником, текущим в вечную жизнь. <sup class="vn">15</sup>Женщина сказала Ему: — Господин, так дай же мне такой воды, чтобы я больше не хотела пить, и мне не нужно было приходить сюда за водой. <sup class="vn">16</sup>Он сказал ей: — Пойди, позови своего мужа и возвращайся сюда. <sup class="vn">17</sup>— У меня нет мужа, — ответила женщина. Иисус сказал ей: — Ты права, когда говоришь, что у тебя нет мужа. <sup class="vn">18</sup>Ведь у тебя было пять мужей, и тот, с кем ты сейчас живешь, не муж тебе; это ты правду сказала. <sup class="vn">19</sup>— Господин, — сказала женщина, — я вижу, что Ты пророк. <sup class="vn">20</sup>Так объясни же мне, почему наши отцы поклонялись на этой горе, а вы, иудеи, говорите, что Богу следует поклоняться в Иерусалиме? <sup class="vn">21</sup>Иисус ответил: — Поверь Мне, женщина, настанет время, когда вы будете поклоняться Отцу не на этой горе и не в Иерусалиме. <sup class="vn">22</sup>Вы, самаряне, и сами толком не знаете, чему вы поклоняетесь, мы же знаем, чему поклоняемся, ведь спасение — от иудеев. <sup class="vn">23</sup>Но наступит время, и уже наступило, когда истинные поклонники будут поклоняться Отцу в духе и истине, потому что именно таких поклонников ищет Себе Отец. <sup class="vn">24</sup>Бог есть Дух, и поклоняющиеся Ему должны поклоняться в духе и истине. <sup class="vn">25</sup>Женщина сказала: — Я знаю, что должен прийти Мессия, Которого называют Христом; вот когда Он придет, Он нам все и объяснит. <sup class="vn">26</sup>Иисус сказал ей: — Это Я, Тот, Кто говорит с тобой.
+      </p>
+
+      <h4>Иисус говорит о духовной жатве</h4>
+      <p class="ru" style="margin-top:.6rem; padding-top:0; border-top:none;">
+        <sup class="vn">27</sup>В это время возвратились Его ученики и удивились, что Иисус разговаривает с женщиной. Но никто, однако, не спросил, что Он хотел и почему Он с ней говорил. <sup class="vn">28</sup>Женщина оставила свой кувшин для воды, вернулась в город и сказала людям: <sup class="vn">29</sup>— Идите и посмотрите на Человека, Который рассказал мне все, что я сделала. Не Христос ли Он? <sup class="vn">30</sup>Народ из города пошел к Иисусу. <sup class="vn">31</sup>В это время Его ученики настаивали: — Рабби, поешь что-нибудь. <sup class="vn">32</sup>Но Он сказал им: — У Меня есть пища, о которой вы не знаете. <sup class="vn">33</sup>Тогда ученики стали переговариваться: — Может, кто-то принес Ему поесть? <sup class="vn">34</sup>— Пища Моя состоит в том, — сказал Иисус, — чтобы исполнить волю Пославшего Меня и совершить Его дело. <sup class="vn">35</sup>Разве вы не говорите: «Еще четыре месяца, и будет жатва»? А Я говорю вам: поднимите глаза и посмотрите на поля, как они уже созрели для жатвы! <sup class="vn">36</sup>Жнец получает свою награду. Он собирает урожай для жизни вечной, чтобы радовались вместе и сеятель, и жнец. <sup class="vn">37</sup>В этом случае верно изречение: один сеет, а другой жнет. <sup class="vn">38</sup>Я послал вас жать то, над чем вы не трудились. Другие много поработали, вы же пожинаете плоды их трудов.
+      </p>
+
+      <h4>Многие самаряне уверовали в Иисуса</h4>
+      <p class="ru" style="margin-top:.6rem; padding-top:0; border-top:none;">
+        <sup class="vn">39</sup>Многие самаряне, жители этого города, уверовали в Иисуса, потому что женщина сказала: — Он рассказал мне все, что я сделала. <sup class="vn">40</sup>Самаряне пришли к Нему и стали упрашивать Его остаться с ними, и Иисус провел там два дня. <sup class="vn">41</sup>И еще больше людей уверовали в Него из-за Его слов. <sup class="vn">42</sup>Они говорили женщине: — Мы верим уже не только по твоим словам. Теперь мы сами слышали и знаем, что Этот Человек действительно Спаситель мира.
+      </p>
+    </div>
+  </section>
+
+  <!-- SEMINAR III -->
+  <section class="page" id="seminar-3">
+    <span class="eyebrow">Seminar III</span>
+    <h2>Prayer<span class="ru">Молитва</span></h2>
+    <div class="notes-block">
+      <span class="label">Notes &middot; Заметки</span>
+      <textarea data-key="s3-notes" style="min-height:260px" placeholder="Write what stands out to you… / Запишите, что вас затронуло…"></textarea>
+    </div>
+  </section>
+
+  <!-- MORNING QT DAY 1 -->
+  <section class="page" id="qt-1">
+    <span class="eyebrow">Morning QT &middot; Day 1</span>
+    <h2>Psalm 8<span class="ru">Псалом 8</span></h2>
+
+    <div class="qs" style="margin-top:1.6rem;">
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en">What is David looking at, and why is he praising God? (vv. 1, 3, 9). How do these things reveal the glory of God?</p>
+        <p class="ru">На что смотрит Давид, и почему он прославляет Бога? (стихи 1, 3, 9). Как эти вещи открывают славу Божью?</p>
+        <textarea data-key="qt1-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en">What is another reason David is praising God in verses 4&ndash;6?</p>
+        <p class="ru">Какая ещё причина того, что Давид прославляет Бога в стихах 4&ndash;6?</p>
+        <textarea data-key="qt1-q2" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en">How do you feel knowing that the God who made everything thinks about us and cares for us, even though we are small?</p>
+        <p class="ru">Что вы чувствуете, зная, что Бог, Который сотворил всё, думает о нас и заботится о нас, даже несмотря на то, что мы малы?</p>
+        <textarea data-key="qt1-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en">According to verses 6&ndash;8 (and Genesis 1:26), what mission has God given to humanity in the world He created?</p>
+        <p class="ru">Согласно стихам 6&ndash;8 (и Бытие 1:26), какую миссию Бог дал человечеству в сотворённом Им мире?</p>
+        <textarea data-key="qt1-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">5.</span>
+        <p class="en">Is God&rsquo;s beautiful name shown through your life? (vv. 1 and 9). What can you do to show God&rsquo;s name more to all the people in the world through your life?</p>
+        <p class="ru">Является ли прекрасное имя Бога видимым в вашей жизни? (стихи 1 и 9). Что вы можете сделать, чтобы через вашу жизнь имя Бога было явлено всем людям в мире?</p>
+        <textarea data-key="qt1-q5" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORNING QT DAY 2 -->
+  <section class="page" id="qt-2">
+    <span class="eyebrow">Morning QT &middot; Day 2</span>
+    <h2>Psalm 23<span class="ru">Псалом 23</span></h2>
+
+    <div class="qs" style="margin-top:1.6rem;">
+      <div class="q">
+        <span class="qnum">1.</span>
+        <p class="en">What valleys or dark seasons have you faced — or are you facing right now?</p>
+        <p class="ru">С какими долинами или тёмными сезонами вы сталкивались — или сталкиваетесь сейчас?</p>
+        <textarea data-key="qt2-q1" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">2.</span>
+        <p class="en">What difference does it make to know that your shepherd walks with us through the valley?</p>
+        <p class="ru">Какое значение имеет для вас то, что Пастырь идёт с нами через долину?</p>
+        <textarea data-key="qt2-q2" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">3.</span>
+        <p class="en">What does God&rsquo;s &ldquo;rod and staff&rdquo; look like in your daily life? (e.g., Word, community, prayer, discipline)</p>
+        <p class="ru">Как выглядят «жезл и посох» Бога в вашей повседневной жизни? (например, Слово, община, молитва, дисциплина)</p>
+        <textarea data-key="qt2-q3" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">4.</span>
+        <p class="en">Where does the goodness of our Shepherd ultimately show? (John 10:15)</p>
+        <p class="ru">Где в конечном итоге проявляется доброта нашего Пастыря? (Иоанна 10:15)</p>
+        <textarea data-key="qt2-q4" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+      <div class="q">
+        <span class="qnum">5.</span>
+        <p class="en">What truths will you bring to mind next week, so that you can enjoy them more fully in your life?</p>
+        <p class="ru">Какие истины вы будете напоминать себе на следующей неделе, чтобы наслаждаться ими ещё больше в своей жизни?</p>
+        <textarea data-key="qt2-q5" placeholder="Your thoughts… / Ваши мысли…"></textarea>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Fall Retreat 2025 &middot; &ldquo;Worship is Life&rdquo; &middot; «Поклонение — это жизнь»
+  <br>
+  <button id="resetNotes" type="button">Clear all notes &middot; Очистить все заметки</button>
+</footer>
+
+<script>
+  (function(){
+    var STORAGE_PREFIX = 'retreat2025:';
+
+    // progress bar
+    var progressEl = document.getElementById('progress');
+    function updateProgress(){
+      var h = document.documentElement;
+      var scrollable = h.scrollHeight - h.clientHeight;
+      var pct = scrollable > 0 ? (h.scrollTop || document.body.scrollTop) / scrollable * 100 : 0;
+      progressEl.style.width = pct + '%';
+    }
+    document.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // toc drawer
+    var drawer = document.getElementById('tocDrawer');
+    var scrim = document.getElementById('scrim');
+    var toggle = document.getElementById('tocToggle');
+    var closeBtn = document.getElementById('tocClose');
+    function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('open'); toggle.setAttribute('aria-expanded','true'); }
+    function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    toggle.addEventListener('click', function(){ drawer.classList.contains('open') ? closeDrawer() : openDrawer(); });
+    closeBtn.addEventListener('click', closeDrawer);
+    scrim.addEventListener('click', closeDrawer);
+    drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+
+    // textarea autosize + persistence
+    function autosize(t){ t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+    var areas = document.querySelectorAll('textarea[data-key]');
+    areas.forEach(function(t){
+      var key = STORAGE_PREFIX + t.getAttribute('data-key');
+      try {
+        var saved = localStorage.getItem(key);
+        if (saved) t.value = saved;
+      } catch(e){}
+      autosize(t);
+      t.addEventListener('input', function(){
+        autosize(t);
+        try { localStorage.setItem(key, t.value); } catch(e){}
+      });
+    });
+    window.addEventListener('resize', function(){ areas.forEach(autosize); });
+
+    document.getElementById('resetNotes').addEventListener('click', function(){
+      if (!confirm('Clear everything you\'ve written? / Очистить всё, что вы написали?')) return;
+      areas.forEach(function(t){
+        var key = STORAGE_PREFIX + t.getAttribute('data-key');
+        try { localStorage.removeItem(key); } catch(e){}
+        t.value = '';
+        autosize(t);
+      });
+    });
+  })();
+</script>
